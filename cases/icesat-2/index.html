@@ -1,0 +1,64 @@
+---
+layout: null
+permalink: /cases/icesat-2/
+title: "ICESat‑2 光子分类｜EasyPoint 处理案例"
+---
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="用星载版的 ALCSF 工具对 ICESat‑2 沿轨光子分类。查看地面与冠层的相对位置，按需导出带分类字段的点云。" name="description"/>
+
+<meta content="#091820" name="theme-color"/>
+<title>ICESat‑2 光子分类｜EasyPoint 处理案例</title>
+<link href="/site-assets/assets/logo.webp" rel="icon" type="image/webp"/>
+<link href="/site-assets/site.css" rel="stylesheet"/>
+<link href="https://easypoint.xyz/cases/icesat-2/" rel="canonical"/><link href="https://easypoint.xyz/cases/icesat-2/" hreflang="zh-CN" rel="alternate"/><link href="https://easypoint.xyz/en/cases/icesat-2/" hreflang="en" rel="alternate"/><link href="https://easypoint.xyz/cases/icesat-2/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a aria-label="EasyPoint 首页" class="brand" href="/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a>
+<nav aria-label="主导航" class="nav-links">
+<a href="/">首页</a>
+<a aria-current="true" href="/#capabilities">易点功能</a>
+<a href="/docs/documentation/">使用文档</a>
+<a href="https://forum.easypoint.xyz/">论坛</a>
+<a class="nav-download" href="/download/">下载软件</a>
+</nav><div aria-label="语言" class="site-language" data-site-language="" role="group"><span aria-current="true" lang="zh-CN">中文</span><a aria-label="English" data-language-link="" href="/en/cases/icesat-2/" hreflang="en" lang="en">EN</a></div>
+</div>
+</header>
+<main id="main">
+<section class="page-intro">
+<div class="wrap">
+<nav aria-label="面包屑" class="breadcrumb"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/#capabilities">易点功能</a><span aria-hidden="true">/</span><span>星载版</span></nav>
+<h1>ICESat‑2 光子分类</h1>
+<p>用星载版的 ALCSF 工具对 ICESat‑2 沿轨光子分类。查看地面与冠层的相对位置，按需导出带分类字段的点云。</p>
+</div>
+</section>
+<section aria-label="处理结果和工作流程" class="section case-main">
+<div class="wrap">
+<figure class="panel case-visual single"><img alt="示例剖面上标出的ALCSF地面光子、ATL08地面光子，以及机载激光雷达参考" decoding="async" height="769" src="/site-assets/assets/satellite-profile.webp" width="1513"/><figcaption><p>沿轨剖面示例。图中标注了 ALCSF 与 ATL08 的地面光子，并列出了机载激光雷达参考和局部树高示意。</p><a class="text-link" href="/site-assets/assets/satellite-profile.webp">查看大图 <span aria-hidden="true">↗</span></a></figcaption></figure>
+<div class="workbench">
+<div>
+<h2>处理流程</h2>
+<ol><li>打开对应轨道的 ATL03 和 ATL08 HDF5 文件。</li><li>按研究区选择所需的沿轨范围，必要时先裁剪数据。</li><li>运行 ALCSF 光子分类，查看地面、冠层顶部、冠层与噪声类别。</li></ol>
+</div>
+<aside class="panel output-box">
+<h2>输出结果</h2>
+<p>带 classification ALCSF 字段的点云，可按需要导出 TXT、CSV 或 LAS。</p>
+<div class="actions"><a class="text-link" href="/docs/doc_spaceborne/#4-alcsf光子分类-alcsf-classification">阅读操作教程 <span aria-hidden="true">→</span></a></div>
+</aside>
+</div>
+</div>
+</section>
+<div class="wrap next-case">
+<a class="text-link" href="/#capabilities"><span aria-hidden="true">←</span> 返回功能介绍</a>
+<a class="text-link" href="/cases/tree-segmentation/">森林样地单木分割 <span aria-hidden="true">→</span></a>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap footer-row"><a class="brand" href="/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a><div class="link-list"><a href="https://forum.easypoint.xyz/">软件论坛</a><a href="mailto:easypoint3d@126.com">联系我们</a></div></div></footer>
+<script data-language-script="" defer="" src="/site-assets/locale.js"></script></body>
+</html>

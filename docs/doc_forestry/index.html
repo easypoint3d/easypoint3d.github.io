@@ -1,0 +1,182 @@
+---
+layout: null
+permalink: /docs/doc_forestry/
+title: "林业版教程｜EasyPoint 使用文档"
+---
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="用示例样地学习 EasyPoint 林业版，从载入 LAZ 和地面滤波，到单木分割、树干模型查看与结果导出。" name="description"/>
+
+<meta content="#091820" name="theme-color"/>
+<title>林业版教程｜EasyPoint 使用文档</title>
+<link href="/site-assets/assets/logo.webp" rel="icon" type="image/webp"/>
+<link href="/site-assets/site.css" rel="stylesheet"/>
+<link href="https://easypoint.xyz/docs/doc_forestry/" rel="canonical"/><link href="https://easypoint.xyz/docs/doc_forestry/" hreflang="zh-CN" rel="alternate"/><link href="https://easypoint.xyz/en/docs/doc_forestry/" hreflang="en" rel="alternate"/><link href="https://easypoint.xyz/docs/doc_forestry/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a aria-label="EasyPoint 首页" class="brand" href="/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a>
+<nav aria-label="主导航" class="nav-links">
+<a href="/">首页</a>
+<a href="/#capabilities">易点功能</a>
+<a aria-current="true" href="/docs/documentation/">使用文档</a>
+<a href="https://forum.easypoint.xyz/">论坛</a>
+<a class="nav-download" href="/download/">下载软件</a>
+</nav><div aria-label="语言" class="site-language" data-site-language="" role="group"><span aria-current="true" lang="zh-CN">中文</span><a aria-label="English" data-language-link="" href="/en/docs/doc_forestry/" hreflang="en" lang="en">EN</a></div>
+</div>
+</header>
+<main id="main">
+<section class="page-intro tutorial-intro">
+<div class="wrap intro-grid">
+<div>
+<nav aria-label="面包屑" class="breadcrumb"><a href="/">首页</a><span aria-hidden="true">/</span><span>使用文档</span></nav>
+<h1>林业版教程</h1>
+<p>用一个示例样地完成地面滤波、单木分割和每木参数提取，再将处理结果导出为文件。</p>
+<div class="actions">
+<a class="button primary" href="#2-读入点云">开始教程 <span aria-hidden="true">→</span></a>
+<a class="button outline" href="https://pan.baidu.com/s/1s2gyW1jlG1L9-qMAh8NtlQ?pwd=s54z">下载示例点云</a>
+</div>
+</div>
+<figure class="panel case-visual tutorial-cover">
+<img alt="EasyPoint 样地点云按单株着色后的结果" height="418" src="/site-assets/assets/plot-segmented.webp" width="837"/>
+<figcaption>森林样地单木分割结果</figcaption>
+</figure>
+</div>
+</section>
+<div class="wrap tutorial-layout">
+<aside class="tutorial-sidebar">
+<nav aria-labelledby="toc-title" class="panel tutorial-toc">
+<h2 id="toc-title">本页目录</h2>
+<ul>
+<li><a href="#1-教程概述">教程概述</a></li>
+<li><a href="#2-读入点云">读入点云</a></li>
+<li><a href="#3-地面滤波">地面滤波</a></li>
+<li><a href="#4-非地面点归一化">非地面点归一化</a></li>
+<li><a href="#5-森林样地处理">森林样地处理</a></li>
+<li><a href="#6-显示林木信息">显示林木信息</a></li>
+<li><a href="#7-写出点云">写出点云</a></li>
+</ul>
+</nav>
+<details class="panel docs-library"><summary>全部文档</summary><ul><li><a href="/docs/documentation/">软件安装</a></li><li><a aria-current="page" href="/docs/doc_forestry/">林业版教程</a></li><li><a href="/docs/doc_spaceborne/">星载版教程</a></li><li><a href="/docs/plugin_dev/">插件开发教程</a></li><li><a href="/docs/cmd_doc/">命令行教程</a></li><li><a href="/docs/python_sdk/">Python 教程</a></li></ul></details>
+</aside>
+<article aria-label="林业版操作教程" class="tutorial-body">
+<section aria-labelledby="overview-title" class="tutorial-chapter" id="1-教程概述">
+<h2 id="overview-title">教程概述</h2>
+<p>开始前，请安装<a href="/download/#forestry">易点林业版</a>并准备示例文件 <code>easypoint_sample.laz</code>。</p>
+<div class="grid-three tutorial-workflow">
+<a class="panel" href="#2-读入点云"><strong>读入点云</strong><span>打开示例样地，按高程赋色。</span></a>
+<a class="panel" href="#3-地面滤波"><strong>地面滤波</strong><span>分离地面点与非地面点。</span></a>
+<a class="panel" href="#4-非地面点归一化"><strong>非地面点归一化</strong><span>以地面为基准计算相对高度。</span></a>
+<a class="panel" href="#5-森林样地处理"><strong>森林样地处理</strong><span>分割单木并提取每木参数。</span></a>
+<a class="panel" href="#6-显示林木信息"><strong>显示林木信息</strong><span>查看树干、树冠与树干模型。</span></a>
+<a class="panel" href="#7-写出点云"><strong>写出点云</strong><span>保存处理结果到文件。</span></a>
+</div>
+</section>
+<section aria-labelledby="chapter-0" class="tutorial-chapter" id="2-读入点云">
+<h2 id="chapter-0">读入点云</h2>
+<p>用文件菜单、文件工具栏或拖放的方式打开 <a href="https://pan.baidu.com/s/1s2gyW1jlG1L9-qMAh8NtlQ?pwd=s54z">easypoint_sample.laz</a>。</p>
+<figure class="panel case-visual tutorial-figure">
+<img alt="EasyPoint 文件菜单、工具栏以及拖放加载方式的标注" decoding="async" height="218" loading="lazy" src="/site-assets/assets/tutorial/open-cloud-inline.webp" width="865"/>
+<figcaption><span>打开示例点云的三种方式</span><a aria-label="查看大图：打开示例点云的三种方式" class="text-link" href="/site-assets/assets/tutorial/open-cloud.png">查看大图 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<h3>按高程赋色</h3>
+<ol>
+<li>在数据管理器中选择需要赋色的点云。</li>
+<li>选择<strong>快速渲染</strong>。</li>
+<li>将高程 <code>Z</code> 设为渲染字段，查看高程对应的颜色。</li>
+</ol>
+<figure class="panel case-visual tutorial-figure">
+<img alt="高程 Z 快速渲染对话框和赋色后显示的森林样地点云" decoding="async" height="966" loading="lazy" src="/site-assets/assets/tutorial/height-color-inline.webp" width="1180"/>
+<figcaption><span>按高程 Z 渲染样地点云</span><a aria-label="查看大图：按高程 Z 渲染样地点云" class="text-link" href="/site-assets/assets/tutorial/height-color.jpg">查看大图 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p class="tutorial-tip"><strong>视图操作</strong> 按住左键拖动可旋转，按住右键拖动可平移，滚动鼠标滚轮可缩放。</p>
+</section>
+<section aria-labelledby="chapter-1" class="tutorial-chapter" id="3-地面滤波">
+<h2 id="chapter-1">地面滤波</h2>
+<p>将原始点云分为地面点和非地面点。在森林样地中，非地面点主要包括树木。</p>
+<ol>
+<li>在数据管理器中选择点云，点击工具栏上的<strong>地面滤波</strong>。</li>
+<li>在对话框中点击<strong>确定</strong>，等待滤波完成。</li>
+<li>按需要选择是否新建结果视图。选择“否”会在原窗口显示，选择“是”会在新视图显示。</li>
+<li>在数据管理器查看 <code>ground</code> 和 <code>nonground</code>，分别对应地面点和非地面点。可在输出窗口查看处理时间。</li>
+</ol>
+<figure class="panel case-visual tutorial-figure">
+<img alt="EasyPoint 地面滤波参数窗口和地面、非地面点云结果" decoding="async" height="578" loading="lazy" src="/site-assets/assets/tutorial/filter-ground-inline.webp" width="1180"/>
+<figcaption><span>地面滤波操作与结果</span><a aria-label="查看大图：地面滤波操作与结果" class="text-link" href="/site-assets/assets/tutorial/filter-ground.jpg">查看大图 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p class="tutorial-tip"><strong>只做地面滤波</strong> 可直接跳到<a href="#7-写出点云">写出点云</a>，分别保存地面点和非地面点。</p>
+</section>
+<section aria-labelledby="chapter-2" class="tutorial-chapter" id="4-非地面点归一化">
+<h2 id="chapter-2">非地面点归一化</h2>
+<p>坡地上的树木高程包含地形起伏。归一化以局部地面为基准，将非地面点高程换算为离地高度。</p>
+<ol>
+<li>在数据管理器中选择 <code>nonground</code>。</li>
+<li>点击工具栏上的<strong>非地面点归一化</strong>。处理完成后，数据管理器中会新增 <code>Normalized</code>。</li>
+<li>在滤波结果视图点击<strong>全图</strong>。上半部分显示原地面滤波结果，下半部分显示归一化结果。</li>
+</ol>
+<figure class="panel case-visual tutorial-figure">
+<img alt="上方是原地面滤波结果，下方是以地面为基准归一化后的林木点云" decoding="async" height="579" loading="lazy" src="/site-assets/assets/tutorial/normalize-inline.webp" width="1180"/>
+<figcaption><span>原滤波结果与归一化结果对照</span><a aria-label="查看大图：原滤波结果与归一化结果对照" class="text-link" href="/site-assets/assets/tutorial/normalize.jpg">查看大图 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+</section>
+<section aria-labelledby="chapter-3" class="tutorial-chapter" id="5-森林样地处理">
+<h2 id="chapter-3">森林样地处理</h2>
+<p>在归一化后的林木点云上分割单株，提取树木位置、树高、胸径和冠幅。</p>
+<ol>
+<li>在数据管理器中选择 <code>Normalized</code>，点击<strong>森林样地处理</strong>。</li>
+<li>处理完成后，在数据管理器查看单木点云 <code>Trees</code> 和树干点云 <code>Trunks</code>。新视图中按不同颜色显示各树冠。</li>
+<li>在每木列表中查看树木位置、树高、胸径和冠幅，并按需保存列表文件。</li>
+</ol>
+<figure class="panel case-visual tutorial-figure">
+<img alt="单木分割点云俯视图以及每木参数窗口" decoding="async" height="580" loading="lazy" src="/site-assets/assets/tutorial/segment-trees-inline.webp" width="1180"/>
+<figcaption><span>单木分割结果与每木参数列表</span><a aria-label="查看大图：单木分割结果与每木参数列表" class="text-link" href="/site-assets/assets/tutorial/segment-trees.jpg">查看大图 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+</section>
+<section aria-labelledby="chapter-4" class="tutorial-chapter" id="6-显示林木信息">
+<h2 id="chapter-4">显示林木信息</h2>
+<p>除每木列表外，还可以查看分割点云、树干点云和树干模型。</p>
+<ol>
+<li>用<strong>新建视图</strong>创建多个视图，分别查看各类结果。</li>
+<li>点击<strong>打开文件</strong>，选择 <code>qsm</code> 类型并打开样地处理自动保存的文件。树干模型以圆柱形式显示。</li>
+<li>分别用侧视图查看 <code>Trees</code> 与 <code>Trunks</code>，也可以叠加树干点云和树干模型对照。</li>
+<li>在数据管理器中把条目拖到目标视图列表或窗口可移动数据。需要复制时，在右键菜单选择<strong>复制</strong>，然后在目标视图中<strong>粘贴</strong>。</li>
+</ol>
+<figure class="panel case-visual tutorial-figure">
+<img alt="多个视图展示单木点云、树干点云、圆柱模型和叠加效果" decoding="async" height="581" loading="lazy" src="/site-assets/assets/tutorial/inspect-trees-inline.webp" width="1180"/>
+<figcaption><span>用多视图检查单木点云与树干模型</span><a aria-label="查看大图：用多视图检查单木点云与树干模型" class="text-link" href="/site-assets/assets/tutorial/inspect-trees.jpg">查看大图 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p class="tutorial-tip"><strong>拖动复制</strong> 在视图之间拖动条目时按住 Ctrl 键，可复制点云或模型。</p>
+</section>
+<section aria-labelledby="chapter-5" class="tutorial-chapter" id="7-写出点云">
+<h2 id="chapter-5">写出点云</h2>
+<p>处理生成的点云先保存在内存中，需要导出后才会写到磁盘。</p>
+<ol>
+<li>在数据管理器中选择需要保存的结果。</li>
+<li>使用<strong>文件</strong>菜单、文件工具栏，或通过右键菜单执行保存。</li>
+<li>根据用途选择 LAS、LAZ、TXT、CSV 或 E57 等格式。</li>
+</ol>
+<figure class="panel case-visual tutorial-figure">
+<img alt="EasyPoint 点云保存功能入口截图" decoding="async" height="510" loading="lazy" src="/site-assets/assets/tutorial/save-cloud-inline.webp" width="865"/>
+<figcaption><span>保存选中的点云结果</span><a aria-label="查看大图：保存选中的点云结果" class="text-link" href="/site-assets/assets/tutorial/save-cloud.png">查看大图 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+</section>
+</article>
+</div>
+<div class="wrap next-case tutorial-pagination">
+<a class="text-link" href="/docs/documentation/"><span aria-hidden="true">←</span> 软件安装</a>
+<a class="text-link" href="/docs/doc_spaceborne/">星载版教程 <span aria-hidden="true">→</span></a>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-row">
+<a class="brand" href="/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a>
+<div class="link-list"><a href="https://forum.easypoint.xyz/">软件论坛</a><a href="mailto:easypoint3d@126.com">联系我们</a></div>
+</div>
+</footer>
+<script data-language-script="" defer="" src="/site-assets/locale.js"></script></body>
+</html>

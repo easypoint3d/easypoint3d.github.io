@@ -1,0 +1,68 @@
+---
+layout: null
+permalink: /cases/tree-segmentation/
+title: "森林样地单木分割｜EasyPoint 处理案例"
+---
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="将森林样地的原始点云处理为逐株着色的结果，并提取每棵树的位置、树高、胸径与冠幅。" name="description"/>
+
+<meta content="#091820" name="theme-color"/>
+<title>森林样地单木分割｜EasyPoint 处理案例</title>
+<link href="/site-assets/assets/logo.webp" rel="icon" type="image/webp"/>
+<link href="/site-assets/site.css" rel="stylesheet"/>
+<link href="https://easypoint.xyz/cases/tree-segmentation/" rel="canonical"/><link href="https://easypoint.xyz/cases/tree-segmentation/" hreflang="zh-CN" rel="alternate"/><link href="https://easypoint.xyz/en/cases/tree-segmentation/" hreflang="en" rel="alternate"/><link href="https://easypoint.xyz/cases/tree-segmentation/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a aria-label="EasyPoint 首页" class="brand" href="/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a>
+<nav aria-label="主导航" class="nav-links">
+<a href="/">首页</a>
+<a aria-current="true" href="/#capabilities">易点功能</a>
+<a href="/docs/documentation/">使用文档</a>
+<a href="https://forum.easypoint.xyz/">论坛</a>
+<a class="nav-download" href="/download/">下载软件</a>
+</nav><div aria-label="语言" class="site-language" data-site-language="" role="group"><span aria-current="true" lang="zh-CN">中文</span><a aria-label="English" data-language-link="" href="/en/cases/tree-segmentation/" hreflang="en" lang="en">EN</a></div>
+</div>
+</header>
+<main id="main">
+<section class="page-intro">
+<div class="wrap">
+<nav aria-label="面包屑" class="breadcrumb"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/#capabilities">易点功能</a><span aria-hidden="true">/</span><span>林业版</span></nav>
+<h1>森林样地单木分割</h1>
+<p>将森林样地的原始点云处理为逐株着色的结果，并提取每棵树的位置、树高、胸径与冠幅。</p>
+</div>
+</section>
+<section aria-label="处理结果和工作流程" class="section case-main">
+<div class="wrap">
+<div class="grid-two">
+<figure class="panel case-visual"><img alt="按高程着色的原始森林样地点云" decoding="async" height="494" src="/site-assets/assets/plot-input.webp" width="960"/><figcaption><p>高程着色的原始样地点云。</p><a class="text-link" href="/site-assets/assets/plot-input.webp">查看大图 <span aria-hidden="true">↗</span></a></figcaption></figure>
+<figure class="panel case-visual"><img alt="用不同颜色区分单株的森林样地点云" decoding="async" height="418" src="/site-assets/assets/plot-segmented.webp" width="837"/><figcaption><p>样地处理后的单木点云，不同颜色对应不同单株。</p><a class="text-link" href="/site-assets/assets/plot-segmented.webp">查看大图 <span aria-hidden="true">↗</span></a></figcaption></figure>
+</div>
+<div class="workbench">
+<div>
+<h2>处理流程</h2>
+<ol><li>打开样地点云，进行地面滤波，得到地面点和非地面点。</li><li>以地面为基准归一化非地面点云，减少地形高差对树高的影响。</li><li>对归一化点云运行森林样地处理，查看分割结果和每木参数列表。</li></ol>
+<figure class="panel case-visual supplement"><img alt="按单株着色的点云与每木参数列表界面" decoding="async" height="500" loading="lazy" src="/site-assets/assets/plot-metrics.webp" width="500"/><figcaption><p>另一组样地的每木参数列表展示。</p><a class="text-link" href="/site-assets/assets/plot-metrics.webp">查看大图 <span aria-hidden="true">↗</span></a></figcaption></figure>
+</div>
+<aside class="panel output-box">
+<h2>输出结果</h2>
+<p>单木分割点云 Trees、树干点云 Trunks，以及可保存的每木参数列表。</p>
+<div class="actions"><a class="text-link" href="/docs/doc_forestry/#5-森林样地处理">阅读操作教程 <span aria-hidden="true">→</span></a></div>
+</aside>
+</div>
+</div>
+</section>
+<div class="wrap next-case">
+<a class="text-link" href="/#capabilities"><span aria-hidden="true">←</span> 返回功能介绍</a>
+<a class="text-link" href="/cases/ground-filtering/">地面点与地物分离 <span aria-hidden="true">→</span></a>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap footer-row"><a class="brand" href="/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a><div class="link-list"><a href="https://forum.easypoint.xyz/">软件论坛</a><a href="mailto:easypoint3d@126.com">联系我们</a></div></div></footer>
+<script data-language-script="" defer="" src="/site-assets/locale.js"></script></body>
+</html>

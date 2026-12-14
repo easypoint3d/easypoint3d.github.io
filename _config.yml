@@ -6,7 +6,7 @@ description: >
 
 baseurl:  # the subpath of your site, e.g. /blog/
 # url: http://127.0.0.1:4000 # the base hostname & protocol for your site
-url: http://easpoint.xyz
+url: https://easypoint.xyz
 git_address: # https://github.com/aksakalli/jekyll-doc-theme
 git_edit_address: # https://github.com/aksakalli/jekyll-doc-theme/blob/gh-pages
 
@@ -50,7 +50,7 @@ defaults:
 collections:
   docs:
     permalink: /:collection/:path/
-    output: true
+    output: false
   posts:
     permalink: /blog/:year/:month/:day/:title/
     output: true

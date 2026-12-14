@@ -1,0 +1,182 @@
+---
+layout: null
+permalink: /en/docs/doc_forestry/
+title: "Forestry Tutorial | EasyPoint Documentation"
+---
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Learn EasyPoint Forestry with a sample plot, from loading a LAZ file and filtering ground points to segmenting trees, inspecting stem models, and exporting results." name="description"/>
+
+<meta content="#091820" name="theme-color"/>
+<title>Forestry Tutorial | EasyPoint Documentation</title>
+<link href="/site-assets/assets/logo.webp" rel="icon" type="image/webp"/>
+<link href="/site-assets/site.css" rel="stylesheet"/>
+<link href="https://easypoint.xyz/en/docs/doc_forestry/" rel="canonical"/><link href="https://easypoint.xyz/docs/doc_forestry/" hreflang="zh-CN" rel="alternate"/><link href="https://easypoint.xyz/en/docs/doc_forestry/" hreflang="en" rel="alternate"/><link href="https://easypoint.xyz/docs/doc_forestry/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a aria-label="EasyPoint Home" class="brand" href="/en/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a>
+<nav aria-label="Main navigation" class="nav-links">
+<a href="/en/">Home</a>
+<a href="/en/#capabilities">Features</a>
+<a aria-current="true" aria-label="Documentation" href="/en/docs/documentation/">Docs</a>
+<a href="https://forum.easypoint.xyz/">Forum</a>
+<a class="nav-download" href="/en/download/">Download</a>
+</nav><div aria-label="Language" class="site-language" data-site-language="" role="group"><a aria-label="简体中文" data-language-link="" href="/docs/doc_forestry/" hreflang="zh-CN" lang="zh-CN">中文</a><span aria-current="true" lang="en">EN</span></div>
+</div>
+</header>
+<main id="main">
+<section class="page-intro tutorial-intro">
+<div class="wrap intro-grid">
+<div>
+<nav aria-label="Breadcrumb" class="breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><span>Documentation</span></nav>
+<h1>Forestry Tutorial</h1>
+<p>Use a sample forest plot to filter ground points, segment trees, extract per-tree measurements, and export the results.</p>
+<div class="actions">
+<a class="button primary" href="#2-读入点云">Start the tutorial <span aria-hidden="true">→</span></a>
+<a class="button outline" href="https://pan.baidu.com/s/1s2gyW1jlG1L9-qMAh8NtlQ?pwd=s54z">Download the sample point cloud</a>
+</div>
+</div>
+<figure class="panel case-visual tutorial-cover">
+<img alt="Sample forest point cloud colored by individual tree" height="418" src="/site-assets/assets/plot-segmented.webp" width="837"/>
+<figcaption>Individual tree segmentation results</figcaption>
+</figure>
+</div>
+</section>
+<div class="wrap tutorial-layout">
+<aside class="tutorial-sidebar">
+<nav aria-labelledby="toc-title" class="panel tutorial-toc">
+<h2 id="toc-title">On this page</h2>
+<ul>
+<li><a href="#1-教程概述">Tutorial overview</a></li>
+<li><a href="#2-读入点云">Load the point cloud</a></li>
+<li><a href="#3-地面滤波">Ground filtering</a></li>
+<li><a href="#4-非地面点归一化">Normalize non-ground points</a></li>
+<li><a href="#5-森林样地处理">Process the forest plot</a></li>
+<li><a href="#6-显示林木信息">Inspect tree information</a></li>
+<li><a href="#7-写出点云">Export the point cloud</a></li>
+</ul>
+</nav>
+<details class="panel docs-library"><summary>All documentation</summary><ul><li><a href="/en/docs/documentation/">Installation</a></li><li><a aria-current="page" href="/en/docs/doc_forestry/">Forestry Tutorial</a></li><li><a href="/en/docs/doc_spaceborne/">Satellite Tutorial</a></li><li><a href="/en/docs/plugin_dev/">Plugin Development Tutorial</a></li><li><a href="/en/docs/cmd_doc/">Command-Line Tutorial</a></li><li><a href="/en/docs/python_sdk/">Python Tutorial</a></li></ul></details>
+</aside>
+<article aria-label="Forestry workflow tutorial" class="tutorial-body">
+<section aria-labelledby="overview-title" class="tutorial-chapter" id="1-教程概述">
+<h2 id="overview-title">Tutorial overview</h2>
+<p>Before starting, install <a href="/en/download/#forestry">EasyPoint Forestry Edition</a> and get the sample file <code>easypoint_sample.laz</code>.</p>
+<div class="grid-three tutorial-workflow">
+<a class="panel" href="#2-读入点云"><strong>Load the point cloud</strong><span>Open the sample plot and color points by elevation.</span></a>
+<a class="panel" href="#3-地面滤波"><strong>Ground filtering</strong><span>Separate ground points from non-ground points.</span></a>
+<a class="panel" href="#4-非地面点归一化"><strong>Normalize non-ground points</strong><span>Calculate heights relative to the ground.</span></a>
+<a class="panel" href="#5-森林样地处理"><strong>Process the forest plot</strong><span>Segment individual trees and extract per-tree measurements.</span></a>
+<a class="panel" href="#6-显示林木信息"><strong>Inspect tree information</strong><span>Inspect stems, crowns, and stem models.</span></a>
+<a class="panel" href="#7-写出点云"><strong>Export the point cloud</strong><span>Save the processed results to a file.</span></a>
+</div>
+</section>
+<section aria-labelledby="chapter-0" class="tutorial-chapter" id="2-读入点云">
+<h2 id="chapter-0">Load the point cloud</h2>
+<p>Use the File menu, the File toolbar, or drag and drop to open <a href="https://pan.baidu.com/s/1s2gyW1jlG1L9-qMAh8NtlQ?pwd=s54z">easypoint_sample.laz</a>.</p>
+<figure class="panel case-visual tutorial-figure">
+<img alt="EasyPoint's File menu, toolbar, and drag-and-drop loading options" decoding="async" height="218" loading="lazy" src="/site-assets/assets/tutorial/open-cloud-inline.webp" width="865"/>
+<figcaption><span>Three ways to open the sample point cloud</span><a aria-label="View full image: Three ways to open the sample point cloud" class="text-link" href="/site-assets/assets/tutorial/open-cloud.png">View full image <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<h3>Color by elevation</h3>
+<ol>
+<li>In Data Manager, select the point cloud to color.</li>
+<li>Select <strong>Quick Rendering</strong>.</li>
+<li>Set elevation <code>Z</code> as the rendering field and inspect the elevation colors.</li>
+</ol>
+<figure class="panel case-visual tutorial-figure">
+<img alt="The Quick Rendering dialog and forest point cloud colored by elevation Z" decoding="async" height="966" loading="lazy" src="/site-assets/assets/tutorial/height-color-inline.webp" width="1180"/>
+<figcaption><span>Sample plot colored by elevation Z</span><a aria-label="View full image: Sample plot colored by elevation Z" class="text-link" href="/site-assets/assets/tutorial/height-color.jpg">View full image <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p class="tutorial-tip"><strong>View controls</strong> Drag with the left mouse button to rotate, drag with the right button to pan, and use the scroll wheel to zoom.</p>
+</section>
+<section aria-labelledby="chapter-1" class="tutorial-chapter" id="3-地面滤波">
+<h2 id="chapter-1">Ground filtering</h2>
+<p>Separate the original point cloud into ground and non-ground points. In a forest plot, most non-ground points are trees.</p>
+<ol>
+<li>Select the cloud in Data Manager and click <strong>Ground filtering</strong>.</li>
+<li>In the dialog, click <strong>OK</strong> and wait for filtering to finish.</li>
+<li>Choose whether to open a separate results view. No shows the result in the current view, and Yes opens a new view.</li>
+<li>In Data Manager, find <code>ground</code> and <code>nonground</code> for ground and non-ground points, respectively. Check the output panel for processing time.</li>
+</ol>
+<figure class="panel case-visual tutorial-figure">
+<img alt="The ground filtering dialog and resulting ground and non-ground clouds" decoding="async" height="578" loading="lazy" src="/site-assets/assets/tutorial/filter-ground-inline.webp" width="1180"/>
+<figcaption><span>Ground filtering workflow and results</span><a aria-label="View full image: Ground filtering workflow and results" class="text-link" href="/site-assets/assets/tutorial/filter-ground.jpg">View full image <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p class="tutorial-tip"><strong>If you only need ground filtering</strong> , skip to <a href="#7-写出点云">Export the point cloud</a> to save the two point clouds separately.</p>
+</section>
+<section aria-labelledby="chapter-2" class="tutorial-chapter" id="4-非地面点归一化">
+<h2 id="chapter-2">Normalize non-ground points</h2>
+<p>On a slope, tree elevations include terrain variation. Normalization uses the local terrain as the reference to calculate height above ground.</p>
+<ol>
+<li>In Data Manager, select <code>nonground</code>.</li>
+<li>On the toolbar, click <strong>Normalize non-ground points</strong>. After processing, Data Manager lists <code>Normalized</code>.</li>
+<li>In the filtering results view, click <strong>Fit All</strong>. The upper part shows the original filtering results, and the lower part shows the normalized cloud.</li>
+</ol>
+<figure class="panel case-visual tutorial-figure">
+<img alt="Original filtering results above and ground-normalized tree points below" decoding="async" height="579" loading="lazy" src="/site-assets/assets/tutorial/normalize-inline.webp" width="1180"/>
+<figcaption><span>Filtering results compared with normalized points</span><a aria-label="View full image: Filtering results compared with normalized points" class="text-link" href="/site-assets/assets/tutorial/normalize.jpg">View full image <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+</section>
+<section aria-labelledby="chapter-3" class="tutorial-chapter" id="5-森林样地处理">
+<h2 id="chapter-3">Process the forest plot</h2>
+<p>Segment the normalized forest point cloud into individual trees and extract their positions, heights, diameters at breast height, and crown widths.</p>
+<ol>
+<li>In Data Manager, select <code>Normalized</code>, then click <strong>Process the forest plot</strong>.</li>
+<li>After processing, find the individual tree cloud <code>Trees</code> and the stem cloud <code>Trunks</code> in Data Manager. The new view uses different colors for the crowns.</li>
+<li>Review each tree's position, height, diameter at breast height, and crown width in the per-tree table. Save the table as needed.</li>
+</ol>
+<figure class="panel case-visual tutorial-figure">
+<img alt="Top view of segmented trees and the per-tree measurement window" decoding="async" height="580" loading="lazy" src="/site-assets/assets/tutorial/segment-trees-inline.webp" width="1180"/>
+<figcaption><span>Segmented trees and per-tree measurements</span><a aria-label="View full image: Segmented trees and per-tree measurements" class="text-link" href="/site-assets/assets/tutorial/segment-trees.jpg">View full image <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+</section>
+<section aria-labelledby="chapter-4" class="tutorial-chapter" id="6-显示林木信息">
+<h2 id="chapter-4">Inspect tree information</h2>
+<p>You can also inspect segmented clouds, stem points, and stem models alongside the per-tree table.</p>
+<ol>
+<li>Use <strong>New View</strong> to create separate views for different results.</li>
+<li>Click <strong>Open File</strong>, choose the <code>qsm</code> file type, and open the file saved by forest plot processing. The stem models appear as cylinders.</li>
+<li>Use a side view to inspect <code>Trees</code> and <code>Trunks</code> separately. You can also overlay the stem cloud and stem model.</li>
+<li>To move data, drag an item from Data Manager to another view's list or viewport. To copy it, right-click and choose <strong>Copy</strong>, then in the destination view choose <strong>Paste</strong>.</li>
+</ol>
+<figure class="panel case-visual tutorial-figure">
+<img alt="Multiple views showing tree points, stem points, cylinder models, and their overlay" decoding="async" height="581" loading="lazy" src="/site-assets/assets/tutorial/inspect-trees-inline.webp" width="1180"/>
+<figcaption><span>Inspecting segmented trees and stem models across multiple views</span><a aria-label="View full image: Inspecting segmented trees and stem models across multiple views" class="text-link" href="/site-assets/assets/tutorial/inspect-trees.jpg">View full image <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p class="tutorial-tip"><strong>Copy by dragging</strong> Hold Ctrl while dragging an item between views to copy a point cloud or model.</p>
+</section>
+<section aria-labelledby="chapter-5" class="tutorial-chapter" id="7-写出点云">
+<h2 id="chapter-5">Export the point cloud</h2>
+<p>Processed point clouds are held in memory until you export them to disk.</p>
+<ol>
+<li>In Data Manager, select the results to save.</li>
+<li>Use the <strong>File</strong> menu, the File toolbar, or the right-click menu to save.</li>
+<li>Choose LAS, LAZ, TXT, CSV, E57, or another suitable format.</li>
+</ol>
+<figure class="panel case-visual tutorial-figure">
+<img alt="The EasyPoint controls for saving a point cloud" decoding="async" height="510" loading="lazy" src="/site-assets/assets/tutorial/save-cloud-inline.webp" width="865"/>
+<figcaption><span>Save the selected point cloud</span><a aria-label="View full image: Save the selected point cloud" class="text-link" href="/site-assets/assets/tutorial/save-cloud.png">View full image <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+</section>
+</article>
+</div>
+<div class="wrap next-case tutorial-pagination">
+<a class="text-link" href="/en/docs/documentation/"><span aria-hidden="true">←</span> Installation</a>
+<a class="text-link" href="/en/docs/doc_spaceborne/">Satellite Tutorial <span aria-hidden="true">→</span></a>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-row">
+<a class="brand" href="/en/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a>
+<div class="link-list"><a href="https://forum.easypoint.xyz/">Support Forum</a><a href="mailto:easypoint3d@126.com">Contact Us</a></div>
+</div>
+</footer>
+<script data-language-script="" defer="" src="/site-assets/locale.js"></script></body>
+</html>

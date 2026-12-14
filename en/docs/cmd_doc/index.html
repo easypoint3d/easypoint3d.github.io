@@ -1,0 +1,61 @@
+---
+layout: null
+permalink: /en/docs/cmd_doc/
+title: "Command-Line Tutorial | EasyPoint Documentation"
+---
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Inspect plugins and their parameters in Windows Command Prompt before running batch jobs." name="description"/>
+
+<meta content="#091820" name="theme-color"/>
+<title>Command-Line Tutorial | EasyPoint Documentation</title>
+<link href="/site-assets/assets/logo.webp" rel="icon" type="image/webp"/>
+<link href="/site-assets/site.css" rel="stylesheet"/>
+<link href="https://easypoint.xyz/en/docs/cmd_doc/" rel="canonical"/><link href="https://easypoint.xyz/docs/cmd_doc/" hreflang="zh-CN" rel="alternate"/><link href="https://easypoint.xyz/en/docs/cmd_doc/" hreflang="en" rel="alternate"/><link href="https://easypoint.xyz/docs/cmd_doc/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-row">
+<a aria-label="EasyPoint Home" class="brand" href="/en/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a>
+<nav aria-label="Main navigation" class="nav-links">
+<a href="/en/">Home</a><a href="/en/#capabilities">Features</a>
+<a aria-current="true" aria-label="Documentation" href="/en/docs/documentation/">Docs</a>
+<a href="https://forum.easypoint.xyz/">Forum</a>
+<a class="nav-download" href="/en/download/">Download</a>
+</nav><div aria-label="Language" class="site-language" data-site-language="" role="group"><a aria-label="简体中文" data-language-link="" href="/docs/cmd_doc/" hreflang="zh-CN" lang="zh-CN">中文</a><span aria-current="true" lang="en">EN</span></div>
+</div></header>
+<main id="main">
+<section class="page-intro tutorial-intro">
+<div class="wrap">
+<div>
+<nav aria-label="Breadcrumb" class="breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/docs/documentation/">Documentation</a></nav>
+<h1>Command-Line Tutorial</h1>
+<p>Inspect plugins and their parameters in Windows Command Prompt before running batch jobs.</p>
+<div class="actions"><a class="button primary" href="#1-打开cmd命令行">Start the tutorial <span aria-hidden="true">→</span></a></div>
+</div>
+</div>
+</section>
+<div class="wrap tutorial-layout">
+<aside class="tutorial-sidebar">
+<nav aria-labelledby="toc-title" class="panel tutorial-toc"><h2 id="toc-title">On this page</h2><ul><li><a href="#1-打开cmd命令行">Open Command Prompt</a></li><li><a href="#常见命令">Common commands</a></li></ul></nav>
+<details class="panel docs-library"><summary>All documentation</summary><ul><li><a href="/en/docs/documentation/">Installation</a></li><li><a href="/en/docs/doc_forestry/">Forestry Tutorial</a></li><li><a href="/en/docs/doc_spaceborne/">Satellite Tutorial</a></li><li><a href="/en/docs/plugin_dev/">Plugin Development Tutorial</a></li><li><a aria-current="page" href="/en/docs/cmd_doc/">Command-Line Tutorial</a></li><li><a href="/en/docs/python_sdk/">Python Tutorial</a></li></ul></details>
+</aside>
+<article aria-label="Command-Line Tutorial" class="tutorial-body"><section aria-labelledby="guide-heading-0" class="tutorial-chapter tutorial-copy" id="1-打开cmd命令行">
+<h2 id="guide-heading-0">Open Command Prompt</h2>
+<p>Open Command Prompt in Windows and change to the <code>Build</code> folder in your EasyPoint installation. Replace the example path with your actual installation path.</p><pre aria-label="Command Prompt command" tabindex="0"><code>cd /d "D:\Program Files\EasyPoint\Build"</code></pre>
+</section><section aria-labelledby="guide-heading-1" class="tutorial-chapter tutorial-copy" id="常见命令">
+<h2 id="guide-heading-1">Common commands</h2>
+<h3>Show help</h3><p>See the commands and parameters supported by your version.</p><pre aria-label="Command Prompt command" tabindex="0"><code>EP_CMD -help</code></pre><h3 id="ep_cmd--plugins">List plugins</h3><p>See the names of available plugins.</p><pre aria-label="Command Prompt command" tabindex="0"><code>EP_CMD -plugins</code></pre><figure class="panel case-visual tutorial-figure"><img alt="EasyPoint plugins listed in Command Prompt" decoding="async" height="591" loading="lazy" src="/site-assets/assets/docs/e3e90250e663f6-inline.webp" width="1200"/><figcaption>EasyPoint plugins listed in Command Prompt <a aria-label="View full image: EasyPoint plugins listed in Command Prompt" class="text-link" href="/site-assets/assets/docs/e3e90250e663f6.png">View full image ↗</a></figcaption></figure><h3 id="ep_cmd--plugin-插件名称--info">Inspect a plugin</h3><p>Replace PLUGIN_NAME with a name from the previous command. The output lists the plugin's inputs, parameters, and outputs.</p><pre aria-label="Command Prompt command" tabindex="0"><code>EP_CMD -plugin PLUGIN_NAME -info</code></pre>
+</section></article>
+</div>
+<nav aria-label="Previous and next documentation pages" class="wrap next-case tutorial-pagination"><a class="text-link" href="/en/docs/plugin_dev/"><span aria-hidden="true">←</span> Plugin Development Tutorial</a><a class="text-link" href="/en/docs/python_sdk/">Python Tutorial <span aria-hidden="true">→</span></a></nav>
+</main>
+<footer class="site-footer"><div class="wrap footer-row">
+<a class="brand" href="/en/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a>
+<div class="link-list"><a href="https://forum.easypoint.xyz/">Support Forum</a><a href="mailto:easypoint3d@126.com">Contact Us</a></div>
+</div></footer>
+<script data-language-script="" defer="" src="/site-assets/locale.js"></script></body>
+</html>

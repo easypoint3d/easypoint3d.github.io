@@ -1,0 +1,142 @@
+---
+layout: null
+permalink: /en/docs/python_sdk/
+title: "Python Tutorial | EasyPoint Documentation"
+---
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Set up EPython, load point clouds and plugins, run ACSF, and save the results." name="description"/>
+
+<meta content="#091820" name="theme-color"/>
+<title>Python Tutorial | EasyPoint Documentation</title>
+<link href="/site-assets/assets/logo.webp" rel="icon" type="image/webp"/>
+<link href="/site-assets/site.css" rel="stylesheet"/>
+<link href="https://easypoint.xyz/en/docs/python_sdk/" rel="canonical"/><link href="https://easypoint.xyz/docs/python_sdk/" hreflang="zh-CN" rel="alternate"/><link href="https://easypoint.xyz/en/docs/python_sdk/" hreflang="en" rel="alternate"/><link href="https://easypoint.xyz/docs/python_sdk/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-row">
+<a aria-label="EasyPoint Home" class="brand" href="/en/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a>
+<nav aria-label="Main navigation" class="nav-links">
+<a href="/en/">Home</a><a href="/en/#capabilities">Features</a>
+<a aria-current="true" aria-label="Documentation" href="/en/docs/documentation/">Docs</a>
+<a href="https://forum.easypoint.xyz/">Forum</a>
+<a class="nav-download" href="/en/download/">Download</a>
+</nav><div aria-label="Language" class="site-language" data-site-language="" role="group"><a aria-label="简体中文" data-language-link="" href="/docs/python_sdk/" hreflang="zh-CN" lang="zh-CN">中文</a><span aria-current="true" lang="en">EN</span></div>
+</div></header>
+<main id="main">
+<section class="page-intro tutorial-intro">
+<div class="wrap">
+<div>
+<nav aria-label="Breadcrumb" class="breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/docs/documentation/">Documentation</a></nav>
+<h1>Python Tutorial</h1>
+<p>Set up EPython, load point clouds and plugins, run ACSF, and save the results.</p>
+<div class="actions"><a class="button primary" href="#1环境配置">Start the tutorial <span aria-hidden="true">→</span></a></div>
+</div>
+</div>
+</section>
+<div class="wrap tutorial-layout">
+<aside class="tutorial-sidebar">
+<nav aria-labelledby="toc-title" class="panel tutorial-toc"><h2 id="toc-title">On this page</h2><ul><li><a href="#1环境配置">Set up the environment</a></li><li><a href="#2-调用插件对点云进行处理以csf点云滤波插件为例代理示例如下">Call the ACSF plugin</a></li></ul></nav>
+<details class="panel docs-library"><summary>All documentation</summary><ul><li><a href="/en/docs/documentation/">Installation</a></li><li><a href="/en/docs/doc_forestry/">Forestry Tutorial</a></li><li><a href="/en/docs/doc_spaceborne/">Satellite Tutorial</a></li><li><a href="/en/docs/plugin_dev/">Plugin Development Tutorial</a></li><li><a href="/en/docs/cmd_doc/">Command-Line Tutorial</a></li><li><a aria-current="page" href="/en/docs/python_sdk/">Python Tutorial</a></li></ul></details>
+</aside>
+<article aria-label="Python Tutorial" class="tutorial-body"><section aria-labelledby="guide-heading-0" class="tutorial-chapter tutorial-copy" id="1环境配置">
+<h2 id="guide-heading-0">Set up the environment</h2>
+<p>Use EasyPoint's Python interface to process data and call plugins from scripts.</p><p>Set the paths to EasyPoint's Python package and DLLs using the function below. Replace <code>ep_install_dir</code> with your EasyPoint installation directory. Before running other code, call <code>init_ep_python()</code>. The example was tested with Python 3.8. You can create a Python 3.8 environment using Anaconda.</p>
+<pre aria-label="Python code example" tabindex="0"><code>import sys
+import os
+
+ep_install_dir = r"D:\Program Files\EasyPoint"
+
+def init_ep_python():
+    py_path = os.path.join(ep_install_dir, "Build")
+    sys.path.append(py_path)
+    os.environ['PATH'] = py_path + os.pathsep + os.environ['PATH']
+
+    # Set the QT_QPA_PLATFORM_PLUGIN_PATH environment variable
+    qt_path = os.path.join(ep_install_dir, "ThirdParty", "bin", "Qt", "release", "platforms")
+    os.environ['QT_QPA_PLATFORM_PLUGIN_PATH'] = qt_path
+
+    # Add third-party DLL directories to the environment
+    third_party_bin_dir = os.path.join(ep_install_dir, "ThirdParty", "bin")
+    for root, dirs, files in os.walk(third_party_bin_dir):
+        for d in dirs:
+            release_dir = os.path.join(root, d, 'release')
+            if os.path.exists(release_dir):
+                os.add_dll_directory(release_dir)
+                os.environ['PATH'] = release_dir + os.pathsep + os.environ['PATH']
+</code></pre>
+</section><section aria-labelledby="guide-heading-1" class="tutorial-chapter tutorial-copy" id="2-调用插件对点云进行处理以csf点云滤波插件为例代理示例如下">
+<h2 id="guide-heading-1">Call the ACSF plugin</h2>
+<pre aria-label="Python code example" tabindex="0"><code># Initialize the EasyPoint environment
+init_ep_python()
+# Call init_ep_python() before importing EPython
+import EPython as EP
+
+# Set the EasyPoint installation and resource paths
+py_path = os.path.join(ep_install_dir, "Build")
+res_path = os.path.join(ep_install_dir, "Resource")
+# Activate the software before using plugins
+activated = EP.PluginManager.activate(os.path.join(py_path, r'license.lic'), os.path.join(py_path, r'EasyPoint_V1.0_PRIVATE.key'))
+
+# Load plugins
+# Load the I/O plugin for LAS files
+BIFIO = EP.PluginManager.loadDLLPlugin(os.path.join(py_path, r'BIFIO_PLUGIN.dll'))
+lasFilter = EP.ExtensionFilter.getFilterFromExt('las').get()
+print(lasFilter.getDetail())
+# Load the GMFIO plugin for OBJ files
+objIO = EP.PluginManager.loadDLLPlugin(os.path.join(py_path, r'GMFIO_PLUGIN.dll'))
+objFilter = EP.ExtensionFilter.getFilterFromExt('obj').get()
+print(objFilter.getDetail())
+# Load the ACSF cloth filtering plugin
+ACSF_plugin = EP.PluginManager.loadDLLPlugin(os.path.join(py_path, r'ACSF_PLUGIN.dll'))
+ACSF = EP.Cast.pluginAsStd(ACSF_plugin)
+print(ACSF.getDetail())
+
+# Read the LAS file
+input_las_path = os.path.join(res_path, "data", "pointcloud", "samp11.las")
+las_rp = lasFilter.getDefaultReadFileParameters()
+renderData = lasFilter.processReadFile(input_las_path, las_rp)
+
+# Add the data to the manager
+EP.RenderDataManager.addData(renderData)
+
+# Run the ACSF plugin
+ACSF_input_names = ACSF.getInputNames()
+ACSF_inputs = {}
+ACSF_params = {}
+ACSF_inputs.update({ACSF_input_names[0]: str(renderData.getRenderID())})
+param_names = ACSF.getParameterNames()
+ACSF_params.update({param_names[0]: str(1)})  # [Postprocessing(enable post-processing: 0 or 1):int]
+ACSF_params.update({param_names[1]: str(1)})  # [Cloth_Resolution(cloth resolution):double]
+ACSF_params.update({param_names[2]: str(200)})  # [Max_Iteration(maximum iterations):int]
+ACSF_params.update({param_names[3]: str(0.5)})  # [Class_Threshold(classification threshold):double]
+ACSF_params.update({param_names[4]: str(1)})  # [Export_Cloth_Mesh(export the cloth mesh: 0 or 1):int]
+ACSF_results = ACSF.process(ACSF_inputs, ACSF_params)
+
+# Save the ACSF results
+save_ground_path = os.path.join(res_path, "data", "pointcloud", "samp11_ground.las")
+save_nonground_path = os.path.join(res_path, "data", "pointcloud", "samp11_nonground.las")
+save_cloth_path = os.path.join(res_path, "data", "pointcloud", "samp11_cloth.obj")
+las_wp = lasFilter.getDefaultWriteFileParameters()
+obj_wp = objFilter.getDefaultWriteFileParameters()
+lasFilter.processWriteFile(save_ground_path, ACSF_results[0], las_wp)
+lasFilter.processWriteFile(save_nonground_path, ACSF_results[1], las_wp)
+objFilter.processWriteFile(save_cloth_path, ACSF_results[2], obj_wp)
+
+# Remove the data from the manager
+EP.RenderDataManager.removeData(renderData.getRenderID())
+</code></pre>
+</section></article>
+</div>
+<nav aria-label="Previous and next documentation pages" class="wrap next-case tutorial-pagination"><a class="text-link" href="/en/docs/cmd_doc/"><span aria-hidden="true">←</span> Command-Line Tutorial</a><a class="text-link" href="/en/docs/documentation/#上手教程">Back to the tutorial list <span aria-hidden="true">→</span></a></nav>
+</main>
+<footer class="site-footer"><div class="wrap footer-row">
+<a class="brand" href="/en/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a>
+<div class="link-list"><a href="https://forum.easypoint.xyz/">Support Forum</a><a href="mailto:easypoint3d@126.com">Contact Us</a></div>
+</div></footer>
+<script data-language-script="" defer="" src="/site-assets/locale.js"></script></body>
+</html>

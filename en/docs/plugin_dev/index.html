@@ -1,0 +1,167 @@
+---
+layout: null
+permalink: /en/docs/plugin_dev/
+title: "Plugin Development Tutorial | EasyPoint Documentation"
+---
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Create a Qt project, then build and test standard and file I/O plugins." name="description"/>
+
+<meta content="#091820" name="theme-color"/>
+<title>Plugin Development Tutorial | EasyPoint Documentation</title>
+<link href="/site-assets/assets/logo.webp" rel="icon" type="image/webp"/>
+<link href="/site-assets/site.css" rel="stylesheet"/>
+<link href="https://easypoint.xyz/en/docs/plugin_dev/" rel="canonical"/><link href="https://easypoint.xyz/docs/plugin_dev/" hreflang="zh-CN" rel="alternate"/><link href="https://easypoint.xyz/en/docs/plugin_dev/" hreflang="en" rel="alternate"/><link href="https://easypoint.xyz/docs/plugin_dev/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-row">
+<a aria-label="EasyPoint Home" class="brand" href="/en/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a>
+<nav aria-label="Main navigation" class="nav-links">
+<a href="/en/">Home</a><a href="/en/#capabilities">Features</a>
+<a aria-current="true" aria-label="Documentation" href="/en/docs/documentation/">Docs</a>
+<a href="https://forum.easypoint.xyz/">Forum</a>
+<a class="nav-download" href="/en/download/">Download</a>
+</nav><div aria-label="Language" class="site-language" data-site-language="" role="group"><a aria-label="简体中文" data-language-link="" href="/docs/plugin_dev/" hreflang="zh-CN" lang="zh-CN">中文</a><span aria-current="true" lang="en">EN</span></div>
+</div></header>
+<main id="main">
+<section class="page-intro tutorial-intro">
+<div class="wrap">
+<div>
+<nav aria-label="Breadcrumb" class="breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/docs/documentation/">Documentation</a></nav>
+<h1>Plugin Development Tutorial</h1>
+<p>Create a Qt project, then build and test standard and file I/O plugins.</p>
+<div class="actions"><a class="button primary" href="#2-系统介绍">Start the tutorial <span aria-hidden="true">→</span></a></div>
+</div>
+</div>
+</section>
+<div class="wrap tutorial-layout">
+<aside class="tutorial-sidebar">
+<nav aria-labelledby="toc-title" class="panel tutorial-toc"><h2 id="toc-title">On this page</h2><ul><li><a href="#1-教程概述">Tutorial overview</a></li><li><a href="#2-系统介绍">Development environment and file structure</a></li><li><a href="#2-创建插件">Create a plugin</a></li><li><a href="#3-编译插件">Build the plugin</a></li><li><a href="#4-加载插件">Load and test the plugin</a></li></ul></nav>
+<details class="panel docs-library"><summary>All documentation</summary><ul><li><a href="/en/docs/documentation/">Installation</a></li><li><a href="/en/docs/doc_forestry/">Forestry Tutorial</a></li><li><a href="/en/docs/doc_spaceborne/">Satellite Tutorial</a></li><li><a aria-current="page" href="/en/docs/plugin_dev/">Plugin Development Tutorial</a></li><li><a href="/en/docs/cmd_doc/">Command-Line Tutorial</a></li><li><a href="/en/docs/python_sdk/">Python Tutorial</a></li></ul></details>
+</aside>
+<article aria-label="Plugin Development Tutorial" class="tutorial-body"><section aria-labelledby="guide-heading-0" class="tutorial-chapter tutorial-copy" id="1-教程概述">
+<h2 id="guide-heading-0">Tutorial overview</h2>
+<p>Learn to integrate your own algorithm as a plugin in the EasyPoint visualization framework. Send questions or feedback to easypoint3d@126.com.</p><p>Here is what this tutorial covers.</p>
+<div aria-label="Tutorial reference table" class="tutorial-table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Features</th>
+<th style="text-align: center;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">System overview</td>
+<td style="text-align: center;">Development environment and file structure</td>
+</tr>
+<tr>
+<td style="text-align: center;">Create a plugin</td>
+<td style="text-align: center;">Create a new plugin</td>
+</tr>
+<tr>
+<td style="text-align: center;">Build the plugin</td>
+<td style="text-align: center;">Implement and build a plugin</td>
+</tr>
+<tr>
+<td style="text-align: center;">Load a plugin</td>
+<td style="text-align: center;">Load the plugin into EasyPoint</td>
+</tr>
+</tbody>
+</table></div>
+</section><section aria-labelledby="guide-heading-1" class="tutorial-chapter tutorial-copy" id="2-系统介绍">
+<h2 id="guide-heading-1">Development environment and file structure</h2>
+<h3 id="21-开发环境">2.1 Development environment</h3>
+<p><strong>Qt version: 5.13.1</strong></p>
+<p><strong>Compiler: msvc2017_64</strong></p>
+<h3 id="22-文件系统">2.2 File structure</h3>
+<figure class="panel case-visual tutorial-figure"><img alt="EasyPoint project directory" decoding="async" height="608" loading="lazy" src="/site-assets/assets/docs/d379b60fe7751f-inline.webp" width="1200"/><figcaption>EasyPoint project directory <a aria-label="View full image: EasyPoint project directory" class="text-link" href="/site-assets/assets/docs/d379b60fe7751f.png">View full image ↗</a></figcaption></figure>
+</section><section aria-labelledby="guide-heading-2" class="tutorial-chapter tutorial-copy" id="2-创建插件">
+<h2 id="guide-heading-2">Create a plugin</h2>
+<p>EasyPoint supports two kinds of external plugins. Standard plugins appear as toolbar and menu buttons. File I/O plugins appear as filters in the Open and Save dialogs. To create a plugin, open Build/Launcher.exe, click the wrench button on the toolbar, fill in the required and optional details, and click OK.</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Open the plugin creation tool" decoding="async" height="453" loading="lazy" src="/site-assets/assets/docs/581e2b0605df76-inline.webp" width="1200"/><figcaption>Open the plugin creation tool <a aria-label="View full image: Open the plugin creation tool" class="text-link" href="/site-assets/assets/docs/581e2b0605df76.png">View full image ↗</a></figcaption></figure>
+<figure class="panel case-visual tutorial-figure"><img alt="Enter required and optional plugin details" decoding="async" height="453" loading="lazy" src="/site-assets/assets/docs/ffabbd13c52a7f-inline.webp" width="1200"/><figcaption>Enter required and optional plugin details <a aria-label="View full image: Enter required and optional plugin details" class="text-link" href="/site-assets/assets/docs/ffabbd13c52a7f.png">View full image ↗</a></figcaption></figure>
+</section><section aria-labelledby="guide-heading-3" class="tutorial-chapter tutorial-copy" id="3-编译插件">
+<h2 id="guide-heading-3">Build the plugin</h2>
+<p>The Qt project is generated in the Plugins folder. Open the corresponding .pro file in Qt Creator.</p>
+<h3 id="standard-plugin">Standard plugin: CSF example</h3><p><strong>The CSF example is a standard plugin. Implement these seven functions in CSF_PLUGIN.cpp.</strong></p>
+<h4>1. Get plugin details</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for plugin details" class="signature-image" decoding="async" height="30" loading="lazy" src="/site-assets/assets/docs/24c34d5bee6d79-inline.webp" width="444"/><figcaption>Function signature for plugin details <a aria-label="View full image: Function signature for plugin details" class="text-link" href="/site-assets/assets/docs/24c34d5bee6d79.png">View full image ↗</a></figcaption></figure>
+<p>Return the plugin's inputs, parameters, and outputs. For example:</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for plugin details" decoding="async" height="299" loading="lazy" src="/site-assets/assets/docs/4c15fe847d40f9-inline.webp" width="497"/><figcaption>Example implementation for plugin details <a aria-label="View full image: Example implementation for plugin details" class="text-link" href="/site-assets/assets/docs/4c15fe847d40f9.png">View full image ↗</a></figcaption></figure>
+<blockquote class="tutorial-tip">
+<p>Describe the required inputs, parameters, and outputs in a string so callers can discover them from the command line or Python.</p>
+</blockquote>
+<h4>2. Get parameter names</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for parameter names" class="signature-image" decoding="async" height="40" loading="lazy" src="/site-assets/assets/docs/1a055401afe408-inline.webp" width="704"/><figcaption>Function signature for parameter names <a aria-label="View full image: Function signature for parameter names" class="text-link" href="/site-assets/assets/docs/1a055401afe408.png">View full image ↗</a></figcaption></figure>
+<p>Return the parameter names in the order expected by the plugin. For example:</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for parameter names" decoding="async" height="245" loading="lazy" src="/site-assets/assets/docs/4eac9f6a4151c3-inline.webp" width="523"/><figcaption>Example implementation for parameter names <a aria-label="View full image: Example implementation for parameter names" class="text-link" href="/site-assets/assets/docs/4eac9f6a4151c3.png">View full image ↗</a></figcaption></figure>
+<h4>3. Get input names</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for input names" class="signature-image" decoding="async" height="33" loading="lazy" src="/site-assets/assets/docs/2cf9c3839deb1a-inline.webp" width="645"/><figcaption>Function signature for input names <a aria-label="View full image: Function signature for input names" class="text-link" href="/site-assets/assets/docs/2cf9c3839deb1a.png">View full image ↗</a></figcaption></figure>
+<p>Return the input names in order. For example:</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for input names" decoding="async" height="95" loading="lazy" src="/site-assets/assets/docs/f7206069f7b8e9-inline.webp" width="442"/><figcaption>Example implementation for input names <a aria-label="View full image: Example implementation for input names" class="text-link" href="/site-assets/assets/docs/f7206069f7b8e9.png">View full image ↗</a></figcaption></figure>
+<h4>4. Get output names</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for output names" class="signature-image" decoding="async" height="33" loading="lazy" src="/site-assets/assets/docs/527e0582c9d976-inline.webp" width="645"/><figcaption>Function signature for output names <a aria-label="View full image: Function signature for output names" class="text-link" href="/site-assets/assets/docs/527e0582c9d976.png">View full image ↗</a></figcaption></figure>
+<p>Return the output names in order. For example:</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for output names" decoding="async" height="148" loading="lazy" src="/site-assets/assets/docs/3101f58eb8bcf6-inline.webp" width="442"/><figcaption>Example implementation for output names <a aria-label="View full image: Example implementation for output names" class="text-link" href="/site-assets/assets/docs/3101f58eb8bcf6.png">View full image ↗</a></figcaption></figure>
+<h4>5. Open the settings dialog</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for opening the settings dialog" class="signature-image" decoding="async" height="56" loading="lazy" src="/site-assets/assets/docs/13e7bebfbb7754-inline.webp" width="754"/><figcaption>Function signature for opening the settings dialog <a aria-label="View full image: Function signature for opening the settings dialog" class="text-link" href="/site-assets/assets/docs/13e7bebfbb7754.png">View full image ↗</a></figcaption></figure>
+<p>Show a dialog that lets users set the input data and parameters.</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for opening the settings dialog" decoding="async" height="165" loading="lazy" src="/site-assets/assets/docs/0f98dd0745577b-inline.webp" width="552"/><figcaption>Example implementation for opening the settings dialog <a aria-label="View full image: Example implementation for opening the settings dialog" class="text-link" href="/site-assets/assets/docs/0f98dd0745577b.png">View full image ↗</a></figcaption></figure>
+<h4>6. Process data and return results</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for processing data" class="signature-image" decoding="async" height="76" loading="lazy" src="/site-assets/assets/docs/80e5b399f43a04-inline.webp" width="606"/><figcaption>Function signature for processing data <a aria-label="View full image: Function signature for processing data" class="text-link" href="/site-assets/assets/docs/80e5b399f43a04.png">View full image ↗</a></figcaption></figure>
+<p>Run the algorithm with the supplied inputs and parameters, then return the results.</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for processing data" decoding="async" height="488" loading="lazy" src="/site-assets/assets/docs/7d876576d8e3ce-inline.webp" width="981"/><figcaption>Example implementation for processing data <a aria-label="View full image: Example implementation for processing data" class="text-link" href="/site-assets/assets/docs/7d876576d8e3ce.png">View full image ↗</a></figcaption></figure>
+<blockquote class="tutorial-tip">
+<p>Read the data from inputs, read the parameter values from params, and add the outputs to results.</p>
+</blockquote>
+<h4>7. Run the interface and algorithm</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for running the interface and algorithm" class="signature-image" decoding="async" height="35" loading="lazy" src="/site-assets/assets/docs/22b997071eafd9-inline.webp" width="360"/><figcaption>Function signature for running the interface and algorithm <a aria-label="View full image: Function signature for running the interface and algorithm" class="text-link" href="/site-assets/assets/docs/22b997071eafd9.png">View full image ↗</a></figcaption></figure>
+<p>When the button is clicked, show the interface and run the algorithm.</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for running the interface and algorithm" decoding="async" height="426" loading="lazy" src="/site-assets/assets/docs/3d74b6134e7024-inline.webp" width="758"/><figcaption>Example implementation for running the interface and algorithm <a aria-label="View full image: Example implementation for running the interface and algorithm" class="text-link" href="/site-assets/assets/docs/3d74b6134e7024.png">View full image ↗</a></figcaption></figure>
+<h3 id="io-plugin">File I/O plugin: BIFIO example</h3><p><strong>The BIFIO example is a file I/O plugin. Implement these nine functions in the *_FILTER.cpp file.</strong></p>
+<h4>1. Get file I/O plugin details</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for file I/O plugin details" class="signature-image" decoding="async" height="37" loading="lazy" src="/site-assets/assets/docs/2223842c3f7843-inline.webp" width="424"/><figcaption>Function signature for file I/O plugin details <a aria-label="View full image: Function signature for file I/O plugin details" class="text-link" href="/site-assets/assets/docs/2223842c3f7843.png">View full image ↗</a></figcaption></figure>
+<p>Return the plugin details, including file read and write parameters. For example:</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for file I/O plugin details" decoding="async" height="174" loading="lazy" src="/site-assets/assets/docs/903668266d7a9e-inline.webp" width="1118"/><figcaption>Example implementation for file I/O plugin details <a aria-label="View full image: Example implementation for file I/O plugin details" class="text-link" href="/site-assets/assets/docs/903668266d7a9e.png">View full image ↗</a></figcaption></figure>
+<h4>2. Get read parameter names</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for read parameter names" class="signature-image" decoding="async" height="34" loading="lazy" src="/site-assets/assets/docs/69f86aa507290e-inline.webp" width="819"/><figcaption>Function signature for read parameter names <a aria-label="View full image: Function signature for read parameter names" class="text-link" href="/site-assets/assets/docs/69f86aa507290e.png">View full image ↗</a></figcaption></figure>
+<p>Return the names of the file read parameters in order. For example:</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for read parameter names" decoding="async" height="186" loading="lazy" src="/site-assets/assets/docs/ac2c417f4263f8-inline.webp" width="448"/><figcaption>Example implementation for read parameter names <a aria-label="View full image: Example implementation for read parameter names" class="text-link" href="/site-assets/assets/docs/ac2c417f4263f8.png">View full image ↗</a></figcaption></figure>
+<h4>3. Get write parameter names</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for write parameter names" class="signature-image" decoding="async" height="31" loading="lazy" src="/site-assets/assets/docs/2811f7a1348fc7-inline.webp" width="842"/><figcaption>Function signature for write parameter names <a aria-label="View full image: Function signature for write parameter names" class="text-link" href="/site-assets/assets/docs/2811f7a1348fc7.png">View full image ↗</a></figcaption></figure>
+<p>Return the names of the file write parameters in order. For example:</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for write parameter names" decoding="async" height="97" loading="lazy" src="/site-assets/assets/docs/3f9e399a1ae979-inline.webp" width="579"/><figcaption>Example implementation for write parameter names <a aria-label="View full image: Example implementation for write parameter names" class="text-link" href="/site-assets/assets/docs/3f9e399a1ae979.png">View full image ↗</a></figcaption></figure>
+<h4>4. Get default read parameters</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for default read parameters" class="signature-image" decoding="async" height="35" loading="lazy" src="/site-assets/assets/docs/4e9262690dd73c-inline.webp" width="927"/><figcaption>Function signature for default read parameters <a aria-label="View full image: Function signature for default read parameters" class="text-link" href="/site-assets/assets/docs/4e9262690dd73c.png">View full image ↗</a></figcaption></figure>
+<p>Return the default read parameters. Their names must match those in step 2.</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for default read parameters" decoding="async" height="182" loading="lazy" src="/site-assets/assets/docs/f9ef0ffe5ca32b-inline.webp" width="673"/><figcaption>Example implementation for default read parameters <a aria-label="View full image: Example implementation for default read parameters" class="text-link" href="/site-assets/assets/docs/f9ef0ffe5ca32b.png">View full image ↗</a></figcaption></figure>
+<h4>5. Get default write parameters</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for default write parameters" class="signature-image" decoding="async" height="33" loading="lazy" src="/site-assets/assets/docs/4650d88db50875-inline.webp" width="936"/><figcaption>Function signature for default write parameters <a aria-label="View full image: Function signature for default write parameters" class="text-link" href="/site-assets/assets/docs/4650d88db50875.png">View full image ↗</a></figcaption></figure>
+<p>Return the default write parameters. Their names must match those in step 3.</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for default write parameters" decoding="async" height="98" loading="lazy" src="/site-assets/assets/docs/43bfcdcdead9dd-inline.webp" width="836"/><figcaption>Example implementation for default write parameters <a aria-label="View full image: Example implementation for default write parameters" class="text-link" href="/site-assets/assets/docs/43bfcdcdead9dd.png">View full image ↗</a></figcaption></figure>
+<h4>6. Set read parameters</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for setting read parameters" class="signature-image" decoding="async" height="57" loading="lazy" src="/site-assets/assets/docs/f6c78409a51033-inline.webp" width="852"/><figcaption>Function signature for setting read parameters <a aria-label="View full image: Function signature for setting read parameters" class="text-link" href="/site-assets/assets/docs/f6c78409a51033.png">View full image ↗</a></figcaption></figure>
+<p>Show a dialog for setting file read parameters.</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for setting read parameters" decoding="async" height="144" loading="lazy" src="/site-assets/assets/docs/0e6ac87aaf060f-inline.webp" width="334"/><figcaption>Example implementation for setting read parameters <a aria-label="View full image: Example implementation for setting read parameters" class="text-link" href="/site-assets/assets/docs/0e6ac87aaf060f.png">View full image ↗</a></figcaption></figure>
+<h4>7. Set write parameters</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for setting write parameters" class="signature-image" decoding="async" height="57" loading="lazy" src="/site-assets/assets/docs/a95ad850dd766f-inline.webp" width="869"/><figcaption>Function signature for setting write parameters <a aria-label="View full image: Function signature for setting write parameters" class="text-link" href="/site-assets/assets/docs/a95ad850dd766f.png">View full image ↗</a></figcaption></figure>
+<p>Show a dialog for setting file write parameters.</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for setting write parameters" decoding="async" height="133" loading="lazy" src="/site-assets/assets/docs/e77e0233eb9169-inline.webp" width="462"/><figcaption>Example implementation for setting write parameters <a aria-label="View full image: Example implementation for setting write parameters" class="text-link" href="/site-assets/assets/docs/e77e0233eb9169.png">View full image ↗</a></figcaption></figure>
+<h4>8. Read data</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for reading data" class="signature-image" decoding="async" height="53" loading="lazy" src="/site-assets/assets/docs/70f6917e6a9afd-inline.webp" width="917"/><figcaption>Function signature for reading data <a aria-label="View full image: Function signature for reading data" class="text-link" href="/site-assets/assets/docs/70f6917e6a9afd.png">View full image ↗</a></figcaption></figure>
+<p>Read data from a file using the selected parameters.</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for reading data" decoding="async" height="457" loading="lazy" src="/site-assets/assets/docs/6a3a7e6a0e12b2-inline.webp" width="1200"/><figcaption>Example implementation for reading data <a aria-label="View full image: Example implementation for reading data" class="text-link" href="/site-assets/assets/docs/6a3a7e6a0e12b2.png">View full image ↗</a></figcaption></figure>
+<h4>9. Write data</h4><figure class="panel case-visual tutorial-figure"><img alt="Function signature for writing data" class="signature-image" decoding="async" height="85" loading="lazy" src="/site-assets/assets/docs/6dab64bd226a48-inline.webp" width="843"/><figcaption>Function signature for writing data <a aria-label="View full image: Function signature for writing data" class="text-link" href="/site-assets/assets/docs/6dab64bd226a48.png">View full image ↗</a></figcaption></figure>
+<p>Write data to a file using the selected parameters.</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Example implementation for writing data" decoding="async" height="439" loading="lazy" src="/site-assets/assets/docs/b2a1d5cbf1ab2b-inline.webp" width="1200"/><figcaption>Example implementation for writing data <a aria-label="View full image: Example implementation for writing data" class="text-link" href="/site-assets/assets/docs/b2a1d5cbf1ab2b.png">View full image ↗</a></figcaption></figure>
+<p><strong>When the implementation is complete, right-click the project and build it. The generated DLL and LIB files appear in Build.</strong></p>
+</section><section aria-labelledby="guide-heading-4" class="tutorial-chapter tutorial-copy" id="4-加载插件">
+<h2 id="guide-heading-4">Load and test the plugin</h2>
+<p><strong>Test the plugin</strong></p>
+<p>Reopen Build/Launcher.exe to load the new plugin automatically. Alternatively, open <strong>Tools</strong> → <strong>Manage Plugins</strong>, then click <strong>Load Other Plugins</strong> and choose the new plugin from Build. Standard plugins appear on the toolbar and in the Plugins menu. <img alt="Standard plugin toolbar button" class="inline-doc-image" decoding="async" height="56" loading="lazy" src="/site-assets/assets/docs/f3824512d2e7d2-inline.webp" width="234"/> Click the button to test the plugin.</p>
+<p><strong>Test reading</strong></p>
+<p>Click <img alt="Open File button" class="inline-doc-image" decoding="async" height="54" loading="lazy" src="/site-assets/assets/docs/bf097ef4f6557e-inline.webp" width="56"/> to open the Open File dialog. Look for the new filter, <img alt="File I/O plugin filter" class="inline-doc-image" decoding="async" height="105" loading="lazy" src="/site-assets/assets/docs/765617edce4684-inline.webp" width="283"/> then open a file to test it.</p>
+<p><strong>Test saving</strong></p>
+<p>Right-click the loaded data and choose Save File. <img alt="Save File option" class="inline-doc-image" decoding="async" height="218" loading="lazy" src="/site-assets/assets/docs/efe351e0963356-inline.webp" width="380"/> In the Save File dialog, verify that the new filter is listed and test saving.</p>
+<p><strong>Test from Command Prompt</strong>:</p>
+<p>Open Command Prompt in the Build folder. Run EP_CMD -help to see the available commands, then run EP_CMD -plugin PLUGIN_NAME -info to check the plugin description. Use commands 5 and 6 in the screenshot to test batch processing.</p>
+<figure class="panel case-visual tutorial-figure"><img alt="EP_CMD help and batch commands" decoding="async" height="387" loading="lazy" src="/site-assets/assets/docs/2ddced2186e010-inline.webp" width="1200"/><figcaption>EP_CMD help and batch commands <a aria-label="View full image: EP_CMD help and batch commands" class="text-link" href="/site-assets/assets/docs/2ddced2186e010.png">View full image ↗</a></figcaption></figure>
+</section></article>
+</div>
+<nav aria-label="Previous and next documentation pages" class="wrap next-case tutorial-pagination"><a class="text-link" href="/en/docs/doc_spaceborne/"><span aria-hidden="true">←</span> Satellite Tutorial</a><a class="text-link" href="/en/docs/cmd_doc/">Command-Line Tutorial <span aria-hidden="true">→</span></a></nav>
+</main>
+<footer class="site-footer"><div class="wrap footer-row">
+<a class="brand" href="/en/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a>
+<div class="link-list"><a href="https://forum.easypoint.xyz/">Support Forum</a><a href="mailto:easypoint3d@126.com">Contact Us</a></div>
+</div></footer>
+<script data-language-script="" defer="" src="/site-assets/locale.js"></script></body>
+</html>

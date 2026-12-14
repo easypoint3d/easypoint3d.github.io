@@ -1,0 +1,68 @@
+---
+layout: null
+permalink: /en/cases/tree-segmentation/
+title: "Individual Tree Segmentation | EasyPoint Case Study"
+---
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Color each tree in a forest plot and extract its position, height, diameter at breast height, and crown width." name="description"/>
+
+<meta content="#091820" name="theme-color"/>
+<title>Individual Tree Segmentation | EasyPoint Case Study</title>
+<link href="/site-assets/assets/logo.webp" rel="icon" type="image/webp"/>
+<link href="/site-assets/site.css" rel="stylesheet"/>
+<link href="https://easypoint.xyz/en/cases/tree-segmentation/" rel="canonical"/><link href="https://easypoint.xyz/cases/tree-segmentation/" hreflang="zh-CN" rel="alternate"/><link href="https://easypoint.xyz/en/cases/tree-segmentation/" hreflang="en" rel="alternate"/><link href="https://easypoint.xyz/cases/tree-segmentation/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a aria-label="EasyPoint Home" class="brand" href="/en/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a>
+<nav aria-label="Main navigation" class="nav-links">
+<a href="/en/">Home</a>
+<a aria-current="true" href="/en/#capabilities">Features</a>
+<a aria-label="Documentation" href="/en/docs/documentation/">Docs</a>
+<a href="https://forum.easypoint.xyz/">Forum</a>
+<a class="nav-download" href="/en/download/">Download</a>
+</nav><div aria-label="Language" class="site-language" data-site-language="" role="group"><a aria-label="简体中文" data-language-link="" href="/cases/tree-segmentation/" hreflang="zh-CN" lang="zh-CN">中文</a><span aria-current="true" lang="en">EN</span></div>
+</div>
+</header>
+<main id="main">
+<section class="page-intro">
+<div class="wrap">
+<nav aria-label="Breadcrumb" class="breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/#capabilities">Features</a><span aria-hidden="true">/</span><span>Forestry Edition</span></nav>
+<h1>Individual Tree Segmentation</h1>
+<p>Color each tree in a forest plot and extract its position, height, diameter at breast height, and crown width.</p>
+</div>
+</section>
+<section aria-label="Results and workflow" class="section case-main">
+<div class="wrap">
+<div class="grid-two">
+<figure class="panel case-visual"><img alt="Original forest plot point cloud colored by elevation" decoding="async" height="494" src="/site-assets/assets/plot-input.webp" width="960"/><figcaption><p>Original forest plot point cloud colored by elevation.</p><a class="text-link" href="/site-assets/assets/plot-input.webp">View full image <span aria-hidden="true">↗</span></a></figcaption></figure>
+<figure class="panel case-visual"><img alt="Forest plot point cloud with a separate color for each tree" decoding="async" height="418" src="/site-assets/assets/plot-segmented.webp" width="837"/><figcaption><p>Segmented forest plot. Each tree is shown in a different color.</p><a class="text-link" href="/site-assets/assets/plot-segmented.webp">View full image <span aria-hidden="true">↗</span></a></figcaption></figure>
+</div>
+<div class="workbench">
+<div>
+<h2>Workflow</h2>
+<ol><li>Load the plot point cloud and run ground filtering to separate ground and non-ground points.</li><li>Normalize non-ground points against the terrain so elevation changes do not dominate tree heights.</li><li>Run forest plot processing on the normalized cloud, then inspect the segmentation and per-tree measurements.</li></ol>
+<figure class="panel case-visual supplement"><img alt="Individually colored trees and the per-tree measurement window" decoding="async" height="500" loading="lazy" src="/site-assets/assets/plot-metrics.webp" width="500"/><figcaption><p>Per-tree measurements from another sample plot.</p><a class="text-link" href="/site-assets/assets/plot-metrics.webp">View full image <span aria-hidden="true">↗</span></a></figcaption></figure>
+</div>
+<aside class="panel output-box">
+<h2>Outputs</h2>
+<p>The Trees cloud contains segmented trees, the Trunks cloud contains stems, and the per-tree table can be saved.</p>
+<div class="actions"><a class="text-link" href="/en/docs/doc_forestry/#5-森林样地处理">Read the tutorial <span aria-hidden="true">→</span></a></div>
+</aside>
+</div>
+</div>
+</section>
+<div class="wrap next-case">
+<a class="text-link" href="/en/#capabilities"><span aria-hidden="true">←</span> Back to features</a>
+<a class="text-link" href="/en/cases/ground-filtering/">Separate Ground and Non-Ground Points <span aria-hidden="true">→</span></a>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap footer-row"><a class="brand" href="/en/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a><div class="link-list"><a href="https://forum.easypoint.xyz/">Support Forum</a><a href="mailto:easypoint3d@126.com">Contact Us</a></div></div></footer>
+<script data-language-script="" defer="" src="/site-assets/locale.js"></script></body>
+</html>

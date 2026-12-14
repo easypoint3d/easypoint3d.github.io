@@ -1,0 +1,123 @@
+---
+layout: null
+permalink: /en/docs/doc_spaceborne/
+title: "Satellite Tutorial | EasyPoint Documentation"
+---
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Import ICESat-2 data, clip the study area, and export photon classifications." name="description"/>
+
+<meta content="#091820" name="theme-color"/>
+<title>Satellite Tutorial | EasyPoint Documentation</title>
+<link href="/site-assets/assets/logo.webp" rel="icon" type="image/webp"/>
+<link href="/site-assets/site.css" rel="stylesheet"/>
+<link href="https://easypoint.xyz/en/docs/doc_spaceborne/" rel="canonical"/><link href="https://easypoint.xyz/docs/doc_spaceborne/" hreflang="zh-CN" rel="alternate"/><link href="https://easypoint.xyz/en/docs/doc_spaceborne/" hreflang="en" rel="alternate"/><link href="https://easypoint.xyz/docs/doc_spaceborne/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-row">
+<a aria-label="EasyPoint Home" class="brand" href="/en/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a>
+<nav aria-label="Main navigation" class="nav-links">
+<a href="/en/">Home</a><a href="/en/#capabilities">Features</a>
+<a aria-current="true" aria-label="Documentation" href="/en/docs/documentation/">Docs</a>
+<a href="https://forum.easypoint.xyz/">Forum</a>
+<a class="nav-download" href="/en/download/">Download</a>
+</nav><div aria-label="Language" class="site-language" data-site-language="" role="group"><a aria-label="简体中文" data-language-link="" href="/docs/doc_spaceborne/" hreflang="zh-CN" lang="zh-CN">中文</a><span aria-current="true" lang="en">EN</span></div>
+</div></header>
+<main id="main">
+<section class="page-intro tutorial-intro">
+<div class="wrap intro-grid">
+<div>
+<nav aria-label="Breadcrumb" class="breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/docs/documentation/">Documentation</a></nav>
+<h1>Satellite Tutorial</h1>
+<p>Import ICESat-2 data, clip the study area, and export photon classifications.</p>
+<div class="actions"><a class="button primary" href="#2-读入点云-read-icesat-2">Start the tutorial <span aria-hidden="true">→</span></a></div>
+</div><figure class="panel case-visual tutorial-cover"><img alt="ICESat-2 photon profile with ground and canopy annotations" height="769" src="/site-assets/assets/satellite-profile.webp" width="1513"/><figcaption>ICESat-2 along-track photon classification example</figcaption></figure>
+</div>
+</section>
+<div class="wrap tutorial-layout">
+<aside class="tutorial-sidebar">
+<nav aria-labelledby="toc-title" class="panel tutorial-toc"><h2 id="toc-title">On this page</h2><ul><li><a href="#1-教程概述-tutorial-overview">Tutorial overview</a></li><li><a href="#2-读入点云-read-icesat-2">Load the point cloud</a></li><li><a href="#3-点云裁剪可选point-cloud-clipping-optional">Clip the point cloud (optional)</a></li><li><a href="#4-alcsf光子分类-alcsf-classification">Classify photons with ALCSF</a></li><li><a href="#5-保存结果-save-results">Export results</a></li></ul></nav>
+<details class="panel docs-library"><summary>All documentation</summary><ul><li><a href="/en/docs/documentation/">Installation</a></li><li><a href="/en/docs/doc_forestry/">Forestry Tutorial</a></li><li><a aria-current="page" href="/en/docs/doc_spaceborne/">Satellite Tutorial</a></li><li><a href="/en/docs/plugin_dev/">Plugin Development Tutorial</a></li><li><a href="/en/docs/cmd_doc/">Command-Line Tutorial</a></li><li><a href="/en/docs/python_sdk/">Python Tutorial</a></li></ul></details>
+</aside>
+<article aria-label="Satellite Tutorial" class="tutorial-body"><section aria-labelledby="guide-heading-0" class="tutorial-chapter tutorial-copy" id="1-教程概述-tutorial-overview">
+<h2 id="guide-heading-0">Tutorial overview</h2>
+<p>This simple tutorial is designed to help users quickly understand the process of using Easypoint to process ICESat-2 data. After learning this tutorial, you will master using Easypoint to extract ground and Top of Canopy (TOC) photons from ICESat-2 point clouds. If you have any questions or suggestions, please contact easypoint3d@126.com.</p><p>Here is what this tutorial covers.</p>
+<div aria-label="Tutorial reference table" class="tutorial-table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Features</th>
+<th style="text-align: center;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Read ICESat-2</td>
+<td style="text-align: center;">Open H5 file of ICESat-2</td>
+</tr>
+<tr>
+<td style="text-align: center;">Clipping (<em>Optional</em>)</td>
+<td style="text-align: center;">Clipping region of interest, reducing the computational load for subsequent processing.</td>
+</tr>
+<tr>
+<td style="text-align: center;">ALCSF Classification</td>
+<td style="text-align: center;">Extrect Ground and TOC photons by ALCSF</td>
+</tr>
+<tr>
+<td style="text-align: center;">Save Result</td>
+<td style="text-align: center;">Save  additional information of H5 file and ALCSF result to txt/csv/las file</td>
+</tr>
+</tbody>
+</table></div>
+</section><section aria-labelledby="guide-heading-1" class="tutorial-chapter tutorial-copy" id="2-读入点云-read-icesat-2">
+<h2 id="guide-heading-1">Load the point cloud</h2>
+<p>First, download the ATL03 and ATL08 data of <a href="https://nsidc.org/data/icesat-2">ICESat-2</a> from the NASA website, and open the corresponding two h5 files simultaneously. This can be done in two ways: ① through the File menu, and ② through the File toolbar. As shown in the figure below:</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Open the matching ATL03 and ATL08 files together" decoding="async" height="253" loading="lazy" src="/site-assets/assets/docs/c3fcf170ca032f-inline.webp" width="837"/><figcaption>Open the matching ATL03 and ATL08 files together <a aria-label="View full image: Open the matching ATL03 and ATL08 files together" class="text-link" href="/site-assets/assets/docs/c3fcf170ca032f.png">View full image ↗</a></figcaption></figure>
+<p>After selecting the data to be opened, you can filter the beams based on ① left/right or strong/weak attributes, and then ② select the specific beams to be opened.</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Select beams by side or strength" decoding="async" height="287" loading="lazy" src="/site-assets/assets/docs/a5303bbd8900f5-inline.webp" width="1088"/><figcaption>Select beams by side or strength <a aria-label="View full image: Select beams by side or strength" class="text-link" href="/site-assets/assets/docs/a5303bbd8900f5.png">View full image ↗</a></figcaption></figure>
+<blockquote class="tutorial-tip">
+<p>Note: Please do not modify the names of the downloaded h5 files.</p>
+</blockquote>
+<p>If the point cloud has no color, you can adjust the point cloud coloring and point size through the point cloud properties. For example, to color by ATL08 classification: ① Select the point cloud to be colored in the "Data Manager"; ② Adjust the point size in the "Property Manager" using "Point Size"; ③ Select the rendering field as "classification" under "Render scalar"; ④ The point cloud color will then correspond to the ATL08 classification results (0: noise; 1: ground; 2: canopy; 3: TOC). As shown in the figure below:</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Color the point cloud by ATL08 class" decoding="async" height="720" loading="lazy" src="/site-assets/assets/docs/9f6640e4b6541c-inline.webp" width="984"/><figcaption>Color the point cloud by ATL08 class <a aria-label="View full image: Color the point cloud by ATL08 class" class="text-link" href="/site-assets/assets/docs/9f6640e4b6541c.png">View full image ↗</a></figcaption></figure>
+<blockquote class="tutorial-tip">
+<p>Note: The display coordinates are set as follows: x-axis is the default value, y-axis is along-track distance, and z-axis is photon height.</p>
+</blockquote>
+</section><section aria-labelledby="guide-heading-2" class="tutorial-chapter tutorial-copy" id="3-点云裁剪可选point-cloud-clipping-optional">
+<h2 id="guide-heading-2">Clip the point cloud (optional)</h2>
+<h3>Clip by the Drawn Area of Interest</h3>
+<p>A single ICESat-2 track often covers thousands of kilometers, and most of the data may not be within the area of interest. Clipping the data will help reduce the computational load for subsequent processing. ① Select the data to be clipped; ② Click the "Clip Visible File" button in the toolbar; ③ Choose the drawing mode for the area of interest (e.g., "Polygon"); ④ Click the "✏️" button to start drawing; ⑤ Draw the area to be clipped on the point cloud view; ⑥ Click the "✂️" button to preview the clipping results; ⑦ Click the "✔" button to complete the clipping. As shown in the figure below:</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Draw a region of interest and clip the point cloud" decoding="async" height="719" loading="lazy" src="/site-assets/assets/docs/fc9ff51f0e3bf2-inline.webp" width="1098"/><figcaption>Draw a region of interest and clip the point cloud <a aria-label="View full image: Draw a region of interest and clip the point cloud" class="text-link" href="/site-assets/assets/docs/fc9ff51f0e3bf2.png">View full image ↗</a></figcaption></figure>
+<h3>Clip by Latitude and Longitude</h3>
+<p>If more precise positioning of the area of interest is required, clipping by latitude and longitude will be a better choice. ①Select the point cloud in the “Data Manager” (multiple tracks of data can be selected at the same time); ②Click the “STC” button in the toolbar; ③Select the “Specified coordinates” method; ④Enter the minimum and maximum latitude and longitude coordinates of the area of interest. The default values are the bounding box of all selected data; ⑤Click the “OK” button and wait for the clipping to be completed.</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Clip using latitude and longitude bounds" decoding="async" height="688" loading="lazy" src="/site-assets/assets/docs/a7a3eae8f6e719-inline.webp" width="1200"/><figcaption>Clip using latitude and longitude bounds <a aria-label="View full image: Clip using latitude and longitude bounds" class="text-link" href="/site-assets/assets/docs/a7a3eae8f6e719.png">View full image ↗</a></figcaption></figure>
+<h3>Clip by AoI polygon file</h3>
+<p>If the area of interest is irregular in shape, you can also directly load the shape file of the study area for clipping. ① In the “Data Manager,” select the point cloud data (multiple tracks can be selected simultaneously); ② Choose the “STC” button from the toolbar; ③ Select the “Shape file” method; ④ Click the “Browse” button to open the file explorer; ⑤ Choose the vector file of the area of interest, which supports <strong><strong>“kml”</strong> </strong>and  <strong><strong>“shp”</strong> </strong>formats; ⑥ Click the “OK” button and wait for the clipping process to be completed.</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Clip using a study-area polygon" decoding="async" height="693" loading="lazy" src="/site-assets/assets/docs/735d784a1bf65e-inline.webp" width="1200"/><figcaption>Clip using a study-area polygon <a aria-label="View full image: Clip using a study-area polygon" class="text-link" href="/site-assets/assets/docs/735d784a1bf65e.png">View full image ↗</a></figcaption></figure>
+<blockquote class="tutorial-tip">
+<p>Note: The current version requires that the shape file coordinate system be set to the WGS84 coordinate system; please look forward to future versions for the coordinate transformation feature.</p>
+</blockquote>
+</section><section aria-labelledby="guide-heading-3" class="tutorial-chapter tutorial-copy" id="4-alcsf光子分类-alcsf-classification">
+<h2 id="guide-heading-3">Classify photons with ALCSF</h2>
+<p>Photon classification is used to classify signal photons into four categories: ground, TOC, canopy, and noise. ① Select the point cloud in the "Data Manager"; ② Select the "ALCSF" button in the toolbar; ③(<strong><em>Optional</em></strong> )Modify the parameters in the pop-up dialog box. The default parameters are suitable for most scenarios. For detailed parameter descriptions, please read the "Parameter Instruction". ④ Click the "OK" button to start the ALCSF process. A progress bar will appear. After processing is complete, a dialog box will appear asking whether to create a new view to display the classification results. If "No" is selected, the results will be displayed in the original window. If "Yes" is selected, the results will be displayed in a new view. The classification results are saved in the "classification ALCSF" field in the properties of the newly generated point cloud.</p>
+<figure class="panel case-visual tutorial-figure"><img alt="ALCSF photon classification results" decoding="async" height="750" loading="lazy" src="/site-assets/assets/docs/2e7053f687c1f6-inline.webp" width="1091"/><figcaption>ALCSF photon classification results <a aria-label="View full image: ALCSF photon classification results" class="text-link" href="/site-assets/assets/docs/2e7053f687c1f6.png">View full image ↗</a></figcaption></figure>
+</section><section aria-labelledby="guide-heading-4" class="tutorial-chapter tutorial-copy" id="5-保存结果-save-results">
+<h2 id="guide-heading-4">Export results</h2>
+<p>The point cloud generated during the above process is stored in memory rather than on the hard disk. Users can choose from various file formats for saving, such as txt, csv, and las. This can be done by ① selecting the file to be saved; ② selecting the "Save" button in the toolbar; ③ choosing the <strong> “.h5” </strong>save type in the pop-up "Save file" dialog box; ④ selecting the folder and setting the file name, then clicking OK; ⑤ choosing the file type<strong> (txt、csv、las) </strong> to export in the pop-up "Export Setting" dialog box; ⑥ selecting the information to be saved; ⑦ Click the "Ok" or "Apply all" button to complete the settings and execute the export operation (use "Apply all" when exporting multiple files simultaneously ). As shown in the figure below:</p>
+<figure class="panel case-visual tutorial-figure"><img alt="Select fields and export the results" decoding="async" height="699" loading="lazy" src="/site-assets/assets/docs/5b006cc1b02213-inline.webp" width="1200"/><figcaption>Select fields and export the results <a aria-label="View full image: Select fields and export the results" class="text-link" href="/site-assets/assets/docs/5b006cc1b02213.png">View full image ↗</a></figcaption></figure>
+<blockquote class="tutorial-tip">
+<p>Note: The exported data's xyz coordinates correspond to longitude, latitude, and elevation, which differ from the display coordinates in EasyPoint.</p>
+</blockquote>
+</section></article>
+</div>
+<nav aria-label="Previous and next documentation pages" class="wrap next-case tutorial-pagination"><a class="text-link" href="/en/docs/doc_forestry/"><span aria-hidden="true">←</span> Forestry Tutorial</a><a class="text-link" href="/en/docs/plugin_dev/">Plugin Development Tutorial <span aria-hidden="true">→</span></a></nav>
+</main>
+<footer class="site-footer"><div class="wrap footer-row">
+<a class="brand" href="/en/"><img alt="" src="/site-assets/assets/logo.webp"/> EasyPoint</a>
+<div class="link-list"><a href="https://forum.easypoint.xyz/">Support Forum</a><a href="mailto:easypoint3d@126.com">Contact Us</a></div>
+</div></footer>
+<script data-language-script="" defer="" src="/site-assets/locale.js"></script></body>
+</html>

@@ -3,7 +3,7 @@ title: EasyPoint下载
 layout: page
 permalink: /download/
 sectionid: page_dowload
-published: true
+published: false
 ---
 #### 软件使用规则(Software Usage Rules)：
 
